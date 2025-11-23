@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>查询成功</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+        body {
+            background: #f3f4f6;
+        }
+        .frame-wrapper {
+            width: 100%;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .error {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                         "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+    (function () {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        const app = document.getElementById("app");
+
+        if (!id) {
+            app.innerHTML = '<div class="error">查询失败</div>';
+            return;
+        }
+
+        const targetUrl = "https://jk.zz.za.com/index/verify/?id=" + encodeURIComponent(id);
+
+        app.innerHTML = `
+            <div class="frame-wrapper">
+                <iframe src="${targetUrl}" loading="lazy"></iframe>
+            </div>
+        `;
+    })();
+</script>
+</body>
+</html>
